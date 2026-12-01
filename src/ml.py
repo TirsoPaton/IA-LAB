@@ -102,7 +102,7 @@ def train_regressor(df: pd.DataFrame, target: str, model_key: str, test_size: fl
 
     metrics = {
         "mae": float(mean_absolute_error(yte, pred)),
-        "rmse": float(mean_squared_error(yte, pred, squared=False)),
+        "rmse": float(np.sqrt(mean_squared_error(yte, pred))),
         "r2": float(r2_score(yte, pred))
     }
     notes = "Pipeline: OneHotEncoder + StandardScaler + model. Metrics computed on test split."
